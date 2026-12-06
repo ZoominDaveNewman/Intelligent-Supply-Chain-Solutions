@@ -1,9 +1,84 @@
 industry,company,ticker,utah,cik,status,years_found,missing_inputs_latest
+Aerospace & Defense,American Airlines,AAL,False,6201,ok,2021 2022 2023 2024 2025,cost_of_revenue inventory
+Aerospace & Defense,Boeing,BA,False,12927,ok,2021 2022 2023 2024 2025,
+Aerospace & Defense,CAE Inc.,CAE,False,1173382,partial,2021 2022 2023 2024,
+Aerospace & Defense,General Dynamics,GD,False,40533,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Aerospace & Defense,Hexcel,HXL,True,717605,ok,2021 2022 2023 2024 2025,
+Aerospace & Defense,Honeywell,HON,False,773840,ok,2021 2022 2023 2024 2025,
+Aerospace & Defense,L3Harris,LHX,False,202058,partial,2021 2022 2023 2024,
+Aerospace & Defense,Lockheed Martin,LMT,False,936468,ok,2021 2022 2023 2024 2025,sga
+Aerospace & Defense,Northrop Grumman,NOC,False,1133421,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Aerospace & Defense,RTX,RTX,False,101829,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Aerospace & Defense,SkyWest,SKYW,True,793733,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory receivables
+Aerospace & Defense,Southwest Airlines,LUV,False,92380,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Aerospace & Defense,Textron,TXT,False,217346,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income current_assets current_liabilities receivables payables
+Chemicals,Ashland,ASH,False,1674862,ok,2021 2022 2023 2024 2025,
+Chemicals,Dow,DOW,False,1751788,ok,2021 2022 2023 2024 2025,
+Chemicals,DuPont,DD,False,1666700,ok,2021 2022 2023 2024 2025,
+Chemicals,Eastman Chemical,EMN,False,915389,ok,2021 2022 2023 2024 2025,
+Chemicals,Forum Energy Technologies,FET,False,1401257,ok,2021 2022 2023 2024 2025,
+Chemicals,Huntsman,HUN,False,1307954,ok,2021 2022 2023 2024 2025,payables
+Chemicals,LSB Industries,LXU,False,60714,ok,2021 2022 2023 2024 2025,
+Chemicals,PPG Industries,PPG,False,79879,ok,2021 2022 2023 2024 2025,
+Chemicals,Westlake,WLK,False,1262823,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,Advanced Drainage Systems,WMS,False,1604028,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
+Construction & Building Products,Boise Cascade,BCC,False,1328581,ok,2021 2022 2023 2024 2025,receivables payables
+Construction & Building Products,Cemex,CX,False,1076378,partial,2021 2022 2023 2024,
+Construction & Building Products,CRH,CRH,False,849395,ok,2021 2022 2023 2024 2025,receivables
+Construction & Building Products,Eagle Materials,EXP,False,918646,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,Lennox,LII,False,1069202,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,Martin Marietta,MLM,False,916076,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,Nucor,NUE,False,73309,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,SPX Technologies,SPXC,False,88205,ok,2021 2022 2023 2024 2025,
+Construction & Building Products,Vulcan Materials,VMC,False,1396009,ok,2021 2022 2023 2024 2025,payables
+Consumer Products & Nutritional Supplements,BellRing Brands,BRBR,False,1772016,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,Church & Dwight,CHD,False,313927,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,Herbalife,HLF,False,1180262,ok,2021 2022 2023 2024 2025,sga
+Consumer Products & Nutritional Supplements,LifeVantage,LFVN,True,849146,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,Medifast,MED,False,910329,ok,2021 2022 2023 2024 2025,receivables
+Consumer Products & Nutritional Supplements,Nature's Sunshine,NATR,True,275053,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,Nu Skin,NUS,True,1021561,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,Simply Good Foods,SMPL,False,1702744,ok,2021 2022 2023 2024 2025,
+Consumer Products & Nutritional Supplements,USANA Health Sciences,USNA,True,896264,ok,2021 2022 2023 2024 2025,receivables
+Food & Beverage,Anheuser-Busch InBev,BUD,False,1668717,ok,2021 2022 2023 2024 2025,dna
+Food & Beverage,Archer Daniels Midland,ADM,False,7084,ok,2021 2022 2023 2024 2025,
+Food & Beverage,CHS Inc.,CHSCP,False,823277,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Conagra,CAG,False,23217,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Dole,DOLE,False,1857475,ok,2021 2022 2023 2024 2025,
+Food & Beverage,General Mills,GIS,False,40704,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Hormel,HRL,False,48465,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Ingredion,INGR,False,1046257,ok,2021 2022 2023 2024 2025,sga
+Food & Beverage,J.M. Smucker,SJM,False,91419,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Kraft Heinz,KHC,False,1637459,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Molson Coors,TAP,False,24545,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Mosaic,MOS,False,1285785,ok,2021 2022 2023 2024 2025,
+Food & Beverage,PepsiCo,PEP,False,77476,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Pilgrim's Pride,PPC,False,802481,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Tyson Foods,TSN,False,100493,ok,2021 2022 2023 2024 2025,
+Food & Beverage,Unilever,UL,False,217410,ok,2021 2022 2023 2024 2025,
+Healthcare,3M,MMM,False,66740,ok,2021 2022 2023 2024 2025,
+Healthcare,Abbott Laboratories,ABT,False,1800,ok,2021 2022 2023 2024 2025,
+Healthcare,Becton Dickinson,BDX,False,10795,ok,2021 2022 2023 2024 2025,
+Healthcare,Boston Scientific,BSX,False,885725,ok,2021 2022 2023 2024 2025,
+Healthcare,GE HealthCare,GEHC,False,1932393,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables
+Healthcare,GSK,GSK,False,1131399,ok,2021 2022 2023 2024 2025,
+Healthcare,Illumina,ILMN,False,1110803,ok,2021 2022 2023 2024 2025,
+Healthcare,Johnson & Johnson,JNJ,False,200406,ok,2021 2022 2023 2024 2025,
+Healthcare,McKesson,MCK,False,927653,ok,2021 2022 2023 2024 2025,
+Healthcare,Medtronic,MDT,False,1613103,ok,2021 2022 2023 2024 2025,
+Healthcare,Merit Medical,MMSI,True,856982,ok,2021 2022 2023 2024 2025,
+Healthcare,Nordson,NDSN,False,72331,ok,2021 2022 2023 2024 2025,
+Healthcare,Novartis,NVS,False,1114448,ok,2021 2022 2023 2024 2025,dna payables
+Healthcare,Perrigo,PRGO,False,1585364,ok,2021 2022 2023 2024 2025,
+Healthcare,Pfizer,PFE,False,78003,ok,2021 2022 2023 2024 2025,
+Healthcare,Surgery Partners,SGRY,False,1638833,ok,2021 2022 2023 2024 2025,cost_of_revenue pretax_income
+Healthcare,Thermo Fisher,TMO,False,97745,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Healthcare,Zimmer Biomet,ZBH,False,1136869,ok,2021 2022 2023 2024 2025,
 Manufacturing-General,AMD,AMD,False,2488,ok,2021 2022 2023 2024 2025,
 Manufacturing-General,Analog Devices,ADI,False,6281,ok,2021 2022 2023 2024 2025,
 Manufacturing-General,BorgWarner,BWA,False,908255,ok,2021 2022 2023 2024 2025,payables
-Manufacturing-General,CNH Industrial,CNH,False,1567094,ok,2021 2022 2023 2024 2025,current_assets current_liabilities receivables payables
 Manufacturing-General,Caterpillar,CAT,False,18230,ok,2021 2022 2023 2024 2025,
+Manufacturing-General,CNH Industrial,CNH,False,1567094,ok,2021 2022 2023 2024 2025,current_assets current_liabilities receivables payables
 Manufacturing-General,Cummins,CMI,False,26172,ok,2021 2022 2023 2024 2025,receivables
 Manufacturing-General,Deere & Company,DE,False,315189,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities receivables payables
 Manufacturing-General,Emerson Electric,EMR,False,32604,ok,2021 2022 2023 2024 2025,
@@ -22,128 +97,53 @@ Manufacturing-General,Qualcomm,QCOM,False,804328,ok,2021 2022 2023 2024 2025,
 Manufacturing-General,Texas Instruments,TXN,False,97476,ok,2021 2022 2023 2024 2025,
 Manufacturing-General,Timken,TKR,False,98362,ok,2021 2022 2023 2024 2025,total_liabilities
 Mining & Metals,Agnico Eagle Mines,AEM,False,2809,ok,2021 2022 2023 2024 2025,dna
-Mining & Metals,Alcoa,AA,False,1675149,ok,2021 2022 2023 2024 2025,
-Mining & Metals,Algoma Steel,ASTL,False,1860805,partial,2021 2022 2023 2025,dna
-Mining & Metals,ArcelorMittal,MT,False,1243429,ok,2021 2022 2023 2024 2025,
+Mining & Metals,Albemarle,ALB,False,915913,ok,2021 2022 2023 2024 2025,payables
+Mining & Metals,Alliance Resource Partners,ARLP,False,1086600,ok,2021 2022 2023 2024 2025,cost_of_revenue equity
 Mining & Metals,Barrick,B,False,756894,ok,2021 2022 2023 2024 2025,sga operating_income dna
-Mining & Metals,Belden,BDC,False,913142,ok,2021 2022 2023 2024 2025,
 Mining & Metals,CF Industries,CF,False,1324404,ok,2021 2022 2023 2024 2025,
-Mining & Metals,Cleveland-Cliffs,CLF,False,764065,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Coeur Mining,CDE,False,215466,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Mining & Metals,Core Natural Resources,CNR,False,1710366,ok,2021 2022 2023 2024 2025,sga
 Mining & Metals,Energy Fuels,UUUU,True,1385849,ok,2021 2022 2023 2024 2025,
 Mining & Metals,First Majestic Silver,AG,False,1308648,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Freeport-McMoRan,FCX,False,831259,ok,2021 2022 2023 2024 2025,inventory
 Mining & Metals,Hecla Mining,HL,False,719413,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Intrepid Potash,IPI,False,1421461,partial,2023 2024 2025,cost_of_revenue
 Mining & Metals,Kinross Gold,KGC,False,701818,ok,2021 2022 2023 2024 2025,
-Mining & Metals,Materion,MTRN,False,1104657,ok,2021 2022 2023 2024 2025,
 Mining & Metals,McEwen Mining,MUX,False,314203,ok,2021 2022 2023 2024 2025,receivables
+Mining & Metals,MP Materials,MP,False,1801368,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Newmont,NEM,False,1164727,ok,2021 2022 2023 2024 2025,inventory
+Mining & Metals,Peabody Energy,BTU,False,1064728,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Mining & Metals,Sibanye-Stillwater,SBSW,False,1786909,partial,2021 2022 2023 2024,sga operating_income
+Mining & Metals,Southern Copper,SCCO,False,1001838,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Teck Resources,TECK,False,886986,ok,2021 2022 2023 2024 2025,sga
 Mining & Metals,TransAlta,TAC,False,1144800,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Healthcare,3M,MMM,False,66740,ok,2021 2022 2023 2024 2025,
-Healthcare,Abbott Laboratories,ABT,False,1800,ok,2021 2022 2023 2024 2025,
-Healthcare,Becton Dickinson,BDX,False,10795,ok,2021 2022 2023 2024 2025,
-Healthcare,Boston Scientific,BSX,False,885725,ok,2021 2022 2023 2024 2025,
-Healthcare,Medtronic,MDT,False,1613103,ok,2021 2022 2023 2024 2025,
-Healthcare,GE HealthCare,GEHC,False,1932393,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables
-Healthcare,GSK,GSK,False,1131399,ok,2021 2022 2023 2024 2025,
-Healthcare,Illumina,ILMN,False,1110803,ok,2021 2022 2023 2024 2025,
-Healthcare,Thermo Fisher,TMO,False,97745,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Healthcare,Johnson & Johnson,JNJ,False,200406,ok,2021 2022 2023 2024 2025,
-Healthcare,McKesson,MCK,False,927653,ok,2021 2022 2023 2024 2025,
-Healthcare,Merit Medical,MMSI,True,856982,ok,2021 2022 2023 2024 2025,
-Healthcare,Nordson,NDSN,False,72331,ok,2021 2022 2023 2024 2025,
-Healthcare,Novartis,NVS,False,1114448,ok,2021 2022 2023 2024 2025,dna payables
-Healthcare,Perrigo,PRGO,False,1585364,ok,2021 2022 2023 2024 2025,
-Healthcare,Pfizer,PFE,False,78003,ok,2021 2022 2023 2024 2025,
-Healthcare,Surgery Partners,SGRY,False,1638833,ok,2021 2022 2023 2024 2025,cost_of_revenue pretax_income
-Healthcare,Zimmer Biomet,ZBH,False,1136869,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Anheuser-Busch InBev,BUD,False,1668717,ok,2021 2022 2023 2024 2025,dna
-Food & Beverage,Archer Daniels Midland,ADM,False,7084,ok,2021 2022 2023 2024 2025,
-Food & Beverage,CHS Inc.,CHSCP,False,823277,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Conagra,CAG,False,23217,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Dole,DOLE,False,1857475,ok,2021 2022 2023 2024 2025,
-Food & Beverage,General Mills,GIS,False,40704,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Kraft Heinz,KHC,False,1637459,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Hormel,HRL,False,48465,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Ingredion,INGR,False,1046257,ok,2021 2022 2023 2024 2025,sga
-Food & Beverage,Molson Coors,TAP,False,24545,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Mosaic,MOS,False,1285785,ok,2021 2022 2023 2024 2025,
-Food & Beverage,PepsiCo,PEP,False,77476,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Pilgrim's Pride,PPC,False,802481,ok,2021 2022 2023 2024 2025,
-Food & Beverage,J.M. Smucker,SJM,False,91419,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Tyson Foods,TSN,False,100493,ok,2021 2022 2023 2024 2025,
-Food & Beverage,Unilever,UL,False,217410,ok,2021 2022 2023 2024 2025,
-Aerospace & Defense,American Airlines,AAL,False,6201,ok,2021 2022 2023 2024 2025,cost_of_revenue inventory
-Aerospace & Defense,Boeing,BA,False,12927,ok,2021 2022 2023 2024 2025,
-Aerospace & Defense,CAE Inc.,CAE,False,1173382,partial,2021 2022 2023 2024,
-Aerospace & Defense,General Dynamics,GD,False,40533,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Aerospace & Defense,Hexcel,HXL,True,717605,ok,2021 2022 2023 2024 2025,
-Aerospace & Defense,Honeywell,HON,False,773840,ok,2021 2022 2023 2024 2025,
-Aerospace & Defense,L3Harris,LHX,False,202058,partial,2021 2022 2023 2024,
-Aerospace & Defense,Lockheed Martin,LMT,False,936468,ok,2021 2022 2023 2024 2025,sga
-Aerospace & Defense,Northrop Grumman,NOC,False,1133421,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Aerospace & Defense,RTX,RTX,False,101829,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Aerospace & Defense,SkyWest,SKYW,True,793733,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory receivables
-Aerospace & Defense,Southwest Airlines,LUV,False,92380,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Aerospace & Defense,Textron,TXT,False,217346,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income current_assets current_liabilities receivables payables
-Transportation & Logistics,CSX,CSX,False,277948,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,FedEx,FDX,False,1048911,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,GATX,GATX,False,40211,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities inventory payables
-Transportation & Logistics,J.B. Hunt,JBHT,False,728535,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Transportation & Logistics,UPS,UPS,False,1090727,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Union Pacific,UNP,False,100885,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,Heartland Express,HTLD,False,799233,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,Knight-Swift,KNX,False,1492691,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,Old Dominion Freight Line,ODFL,False,878927,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
-Transportation & Logistics,Schneider National,SNDR,False,1692063,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Werner Enterprises,WERN,False,793074,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Construction & Building Products,Advanced Drainage Systems,WMS,False,1604028,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Construction & Building Products,Boise Cascade,BCC,False,1328581,ok,2021 2022 2023 2024 2025,receivables payables
-Construction & Building Products,CRH,CRH,False,849395,ok,2021 2022 2023 2024 2025,receivables
-Construction & Building Products,Cemex,CX,False,1076378,partial,2021 2022 2023 2024,
-Construction & Building Products,Eagle Materials,EXP,False,918646,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,Lennox,LII,False,1069202,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,Martin Marietta,MLM,False,916076,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,Nucor,NUE,False,73309,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,SPX Technologies,SPXC,False,88205,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,Vulcan Materials,VMC,False,1396009,ok,2021 2022 2023 2024 2025,payables
 Oil & Gas,Baker Hughes,BKR,False,1701605,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Enbridge,ENB,False,895728,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables payables
 Oil & Gas,Energy Transfer,ET,False,1276187,ok,2021 2022 2023 2024 2025,pretax_income receivables payables
 Oil & Gas,Exxon Mobil,XOM,False,34088;2115436,ok,2021 2022 2023 2024 2025,cost_of_revenue inventory
 Oil & Gas,Halliburton,HAL,False,45012,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Oil & Gas,NOV,NOV,False,1021860,ok,2021 2022 2023 2024 2025,
-Oil & Gas,SLB,SLB,False,87347,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Shell,SHEL,False,1306965,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
+Oil & Gas,SLB,SLB,False,87347,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Suncor Energy,SU,False,311337,ok,2021 2022 2023 2024 2025,cost_of_revenue sga operating_income payables
 Oil & Gas,Sunoco,SUN,False,1552275,ok,2021 2022 2023 2024 2025,pretax_income equity receivables payables
 Oil & Gas,Weatherford,WFRD,False,1603923,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Chemicals,Ashland,ASH,False,1674862,ok,2021 2022 2023 2024 2025,
-Chemicals,Dow,DOW,False,1751788,ok,2021 2022 2023 2024 2025,
-Chemicals,DuPont,DD,False,1666700,ok,2021 2022 2023 2024 2025,
-Chemicals,Eastman Chemical,EMN,False,915389,ok,2021 2022 2023 2024 2025,
-Chemicals,Forum Energy Technologies,FET,False,1401257,ok,2021 2022 2023 2024 2025,
-Chemicals,Huntsman,HUN,False,1307954,ok,2021 2022 2023 2024 2025,payables
-Chemicals,LSB Industries,LXU,False,60714,ok,2021 2022 2023 2024 2025,
-Chemicals,PPG Industries,PPG,False,79879,ok,2021 2022 2023 2024 2025,
-Chemicals,Westlake,WLK,False,1262823,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,Nu Skin,NUS,True,1021561,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,USANA Health Sciences,USNA,True,896264,ok,2021 2022 2023 2024 2025,receivables
-Consumer Products & Nutritional Supplements,Nature's Sunshine,NATR,True,275053,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,LifeVantage,LFVN,True,849146,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,BellRing Brands,BRBR,False,1772016,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,Church & Dwight,CHD,False,313927,ok,2021 2022 2023 2024 2025,
-Consumer Products & Nutritional Supplements,Herbalife,HLF,False,1180262,ok,2021 2022 2023 2024 2025,sga
-Consumer Products & Nutritional Supplements,Medifast,MED,False,910329,ok,2021 2022 2023 2024 2025,receivables
-Consumer Products & Nutritional Supplements,Simply Good Foods,SMPL,False,1702744,ok,2021 2022 2023 2024 2025,
-Outdoor & Recreation Products,Clarus,CLAR,True,913277,ok,2021 2022 2023 2024 2025,
-Outdoor & Recreation Products,Traeger,COOK,True,1857853,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,American Outdoor Brands,AOUT,False,1808997,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,BRP,DOO,False,1748797,ok,2021 2022 2023 2024 2025,sga dna
 Outdoor & Recreation Products,Brunswick,BC,False,14930,ok,2021 2022 2023 2024 2025,
+Outdoor & Recreation Products,Clarus,CLAR,True,913277,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,Johnson Outdoors,JOUT,False,788329,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,Polaris,PII,False,931015,ok,2021 2022 2023 2024 2025,
+Outdoor & Recreation Products,Traeger,COOK,True,1857853,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,YETI,YETI,False,1670592,ok,2021 2022 2023 2024 2025,
+Transportation & Logistics,CSX,CSX,False,277948,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,FedEx,FDX,False,1048911,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,GATX,GATX,False,40211,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities inventory payables
+Transportation & Logistics,Heartland Express,HTLD,False,799233,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,J.B. Hunt,JBHT,False,728535,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Transportation & Logistics,Knight-Swift,KNX,False,1492691,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,Old Dominion Freight Line,ODFL,False,878927,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,Schneider National,SNDR,False,1692063,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
+Transportation & Logistics,Union Pacific,UNP,False,100885,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,UPS,UPS,False,1090727,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
+Transportation & Logistics,Werner Enterprises,WERN,False,793074,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
