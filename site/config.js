@@ -14,4 +14,7 @@ export const CONFIG = {
   contactUrl: "https://iscs.ai/contact",
   contactEmail: "Dnewman@iscs.ai",
   dataUrl: "data/benchmark.json",
+  // Code David gives after a discovery call so a returning visitor can run the tool again.
+  // Change it anytime to stop old codes working.
+  rerunCode: "ISCS-CALL",
 };

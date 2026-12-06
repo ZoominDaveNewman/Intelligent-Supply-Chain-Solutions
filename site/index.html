@@ -51,6 +51,24 @@
     </div>
   </section>
 
+  <!-- Returning visitor: run it again after a discovery call -->
+  <section id="again" class="hero" hidden>
+    <div class="wrap hero-row">
+      <div class="hero-copy">
+        <div class="eyebrow eyebrow-cyan">Free Financial Benchmarking Tool &copy; Intelligent Supply Chain Solutions (ISCS)</div>
+        <h1>Welcome back<span id="againName"></span>.</h1>
+        <p class="lead">Your free benchmark has been used. Book a 30-minute discovery call and we'll walk through your results with you and open the tool for you to run again anytime.</p>
+        <div><a class="btn btn-orange" id="againLink" href="#">Book a discovery call</a></div>
+        <p class="muted small" style="color:#C9D6E3">Or email <span id="againEmail"></span></p>
+        <form id="codeForm" class="code-form">
+          <label style="color:#fff">Already had your call? Enter your access code<input name="code" autocomplete="off"></label>
+          <button class="btn btn-navy-outline" type="submit">Run the tool again</button>
+        </form>
+        <p class="form-error" id="codeMsg" role="alert" style="color:#FFB4A8"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- The tool -->
   <section id="tool" hidden>
     <div class="tool-head">
@@ -81,7 +99,7 @@
         </div>
         <form id="ownForm" class="add-body">
           <p class="muted small">For privately held companies. Use figures from your annual income statement and balance sheet for the selected fiscal year.</p>
-          <p class="privacy-note"><strong>Your numbers are private.</strong> They stay in your browser, are not saved or shared with anyone, including ISCS, and are only for your use to benchmark your competitive performance. They are cleared when you close the page.</p>
+          <p class="privacy-note"><strong>Your numbers are private.</strong> They stay in your browser, are not saved or shared with anyone, including ISCS, and are only for your use to benchmark your competitive performance. They are cleared when you close the page. ISCS is notified only that the tool was used, never your figures.</p>
           <div class="own-top">
             <label>Company name<input name="name" required placeholder="Your company"></label>
             <label>Figures are in<select name="scale"><option value="1">US dollars</option><option value="1000" selected>Thousands of US dollars</option><option value="1000000">Millions of US dollars</option></select></label>

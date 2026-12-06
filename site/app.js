@@ -4,6 +4,7 @@ import { METRICS, compute } from "./ratios.js";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const LEAD_KEY = "iscs_fbt_lead";
+const SESSION_KEY = "iscs_fbt_session"; // one free session per sign-up; lasts until the tab closes
 const ADDED_KEY = "iscs_fbt_added";
 
 const INPUTS = [
@@ -90,7 +91,7 @@ function initGate() {
       btn.textContent = "Open the benchmarking tool";
       return ($("#leadError").textContent = "Something went wrong sending your details. Please try again.");
     }
-    localStorage.setItem(LEAD_KEY, JSON.stringify(rec));
+    try { localStorage.setItem(LEAD_KEY, JSON.stringify(rec)); sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
     openTool();
   });
 }
@@ -191,7 +192,8 @@ function initAdd() {
     const entry = { id: "own-" + Date.now(), name, kind: "own", years: { [state.year]: { r: ratios, f: flags } } };
     state.added = state.added.filter((a) => !(a.kind === "own" && a.name === name));
     state.added.push(entry);
-    // Own numbers are never stored or sent: they live only in this page until it closes.
+    // The figures themselves are never stored or sent. ISCS is told only that the feature was used.
+    activity("used Enter your own numbers", `FY ${state.year}, ${state.industry}`);
     $("#addPanel").hidden = true;
     render();
   });
@@ -403,7 +405,30 @@ async function openTool() {
 }
 
 for (const id of ["siteLink"]) $("#" + id).href = CONFIG.siteUrl;
-for (const id of ["contactLink", "ctaLink"]) $("#" + id).href = CONFIG.contactUrl;
+$("#againEmail").textContent = CONFIG.contactEmail;
+for (const id of ["contactLink", "ctaLink", "againLink"]) $("#" + id).href = CONFIG.contactUrl;
 $("#yr").textContent = new Date().getFullYear();
 initGate();
-if (lead()) openTool();
+function inSession() { try { return sessionStorage.getItem(SESSION_KEY) === "1"; } catch { return false; } }
+function showReturn() {
+  const l = lead() || {};
+  $("#gate").hidden = true;
+  $("#tool").hidden = true;
+  $("#again").hidden = false;
+  $("#againName").textContent = l.name ? `, ${l.name.split(" ")[0]}` : "";
+  activity("returned to the tool", "Shown the book-a-call screen");
+}
+$("#codeForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const code = String(new FormData(e.target).get("code") || "").trim().toUpperCase();
+  if (CONFIG.rerunCode && code === CONFIG.rerunCode.toUpperCase()) {
+    try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
+    activity("re-opened the tool with an access code", "");
+    $("#again").hidden = true;
+    openTool();
+  } else {
+    $("#codeMsg").textContent = "That code didn't work. Please check it or book a discovery call.";
+  }
+});
+if (lead() && inSession()) openTool();
+else if (lead()) showReturn();
