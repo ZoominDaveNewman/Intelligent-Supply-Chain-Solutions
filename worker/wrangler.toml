@@ -1,0 +1,3 @@
+name = "iscs-ticker-lookup"
+main = "ticker-worker.js"
+compatibility_date = "2026-12-01"

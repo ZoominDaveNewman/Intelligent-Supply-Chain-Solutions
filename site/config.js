@@ -1,0 +1,17 @@
+// Settings filled in at launch (step 4). Everything else works without them.
+export const CONFIG = {
+  // Where sign-ups and activity are sent. Any form service that accepts a JSON POST
+  // and emails it on works (e.g. Formspree "https://formspree.io/f/xxxx" or Web3Forms).
+  // Empty = sign-ups are not sent anywhere (preview mode).
+  leadEndpoint: "",
+  // Extra fields some form services need (e.g. Web3Forms access_key). Merged into every POST.
+  leadExtra: {},
+  // Ticker lookup service (worker/ticker-worker.js deployed to Cloudflare Workers).
+  // Empty = the "add by ticker" box explains it is coming soon.
+  tickerApi: "",
+  // Links back to the ISCS website.
+  siteUrl: "https://iscs.ai",
+  contactUrl: "https://iscs.ai/contact",
+  contactEmail: "Dnewman@iscs.ai",
+  dataUrl: "data/benchmark.json",
+};

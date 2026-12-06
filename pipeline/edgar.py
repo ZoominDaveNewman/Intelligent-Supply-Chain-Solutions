@@ -89,7 +89,13 @@ INSTANT_TAGS = {
         ("ifrs-full", "EquityAttributableToOwnersOfParent"),
         ("ifrs-full", "Equity"),
     ],
-    "inventory": [("us-gaap", "InventoryNet"), ("ifrs-full", "Inventories")],
+    "inventory": [
+        ("us-gaap", "InventoryNet"),
+        ("us-gaap", "InventoryNetOfAllowancesCustomerAdvancesAndProgressBillings"),
+        ("us-gaap", "InventoryGross"),
+        ("ifrs-full", "Inventories"),
+        ("ifrs-full", "CurrentInventoriesHeldForSale"),
+    ],
     "receivables": [
         ("us-gaap", "AccountsReceivableNetCurrent"),
         ("us-gaap", "ReceivablesNetCurrent"),
@@ -129,9 +135,10 @@ INSTANT_SUMS = {
     ],
 }
 
-# Missing values that are genuinely zero for many companies (no debt, no
-# inventory). Treated as 0 so ratios still compute; v1.1 did the same.
-ZERO_IF_MISSING = {"inventory", "short_term_debt", "long_term_debt", "finance_leases"}
+# Missing debt and lease lines are genuinely zero for many companies, so they
+# count as 0. Missing inventory is left blank: treating it as 0 made companies
+# that tag inventory unusually (e.g. Boeing) look like they hold none.
+ZERO_IF_MISSING = {"short_term_debt", "long_term_debt", "finance_leases"}
 
 
 def user_agent() -> str:

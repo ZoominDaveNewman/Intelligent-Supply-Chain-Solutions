@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Financial Benchmarking Tool | Intelligent Supply Chain Solutions</title>
+<meta name="description" content="Compare your company's financial and supply chain performance with public companies in your industry. A free tool from Intelligent Supply Chain Solutions (ISCS).">
+<link rel="icon" href="assets/iscs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" id="siteLink" href="#" aria-label="Intelligent Supply Chain Solutions home"><img src="assets/iscs-logo.png" alt="ISCS, Intelligent Supply Chain Solutions" height="52"></a>
+    <nav class="header-nav" aria-label="Main">
+      <span class="nav-label">Financial Benchmarking Tool</span>
+      <a class="btn btn-navy" id="contactLink" href="#">Book a discovery call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Sign-up gate -->
+  <section id="gate" class="hero">
+    <div class="wrap hero-row">
+      <div class="hero-copy">
+        <div class="eyebrow eyebrow-cyan">Free tool for manufacturers, miners and distributors</div>
+        <h1>How does your company stack up against its public peers?</h1>
+        <p class="lead">Compare 18 financial and supply chain ratios with 148 public companies across 11 industries, using five years of annual reports filed with the SEC.</p>
+        <ul class="hero-points">
+          <li>Profitability, return on capital, liquidity and leverage</li>
+          <li>Supply chain metrics: cash-to-cash cycle, inventory days and turns, receivables and payables</li>
+          <li>Privately held? Enter your own numbers. Public? Add your ticker.</li>
+        </ul>
+      </div>
+      <form id="leadForm" class="card form-card" novalidate>
+        <h2>Get free access</h2>
+        <p class="muted small">Tell us a little about you and the tool opens right away.</p>
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>Position<input name="position" autocomplete="organization-title" required></label>
+        <label class="check"><input type="checkbox" name="consent" required> ISCS may contact me about my results.</label>
+        <p class="form-error" id="leadError" role="alert"></p>
+        <button class="btn btn-orange btn-block" type="submit">Open the benchmarking tool</button>
+        <p class="muted tiny">We use your details only to follow up on your results. We never sell or share them.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- The tool -->
+  <section id="tool" hidden>
+    <div class="tool-head">
+      <div class="wrap">
+        <div class="eyebrow">Financial Benchmarking</div>
+        <h1 class="tool-title">Benchmark against public peers</h1>
+        <div class="filters" role="group" aria-label="Filters">
+          <label>Industry<select id="industrySel"></select></label>
+          <label>Fiscal year<select id="yearSel"></select></label>
+          <div class="peer-picker">
+            <span class="filter-label">Companies</span>
+            <button type="button" id="peerBtn" class="select-like" aria-haspopup="true" aria-expanded="false"></button>
+            <div id="peerMenu" class="peer-menu" hidden>
+              <div class="peer-actions"><button type="button" data-peers="all">Select all</button><button type="button" data-peers="none">Clear</button></div>
+              <div id="peerList"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-orange" id="addBtn">Add your company</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="addPanel" class="card add-panel" hidden>
+        <div class="tabs small-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-add="own">Enter your own numbers</button>
+          <button role="tab" aria-selected="false" data-add="ticker">Add a public company by ticker</button>
+        </div>
+        <form id="ownForm" class="add-body">
+          <p class="muted small">For privately held companies. Use figures from your annual income statement and balance sheet for the selected fiscal year. Your numbers stay in your browser.</p>
+          <div class="own-top">
+            <label>Company name<input name="name" required placeholder="Your company"></label>
+            <label>Figures are in<select name="scale"><option value="1">US dollars</option><option value="1000" selected>Thousands of US dollars</option><option value="1000000">Millions of US dollars</option></select></label>
+          </div>
+          <div class="own-grid" id="ownFields"></div>
+          <div class="add-foot"><button class="btn btn-orange" type="submit">Compare my company</button><span class="muted small">Leave a field blank if you don't have it. Ratios that need it will show as not reported.</span></div>
+        </form>
+        <form id="tickerForm" class="add-body" hidden>
+          <p class="muted small">For public companies that file annual reports with the SEC (10-K, 20-F or 40-F). The company is added to your comparison only.</p>
+          <div class="ticker-row"><label>Ticker symbol<input name="ticker" required placeholder="e.g. KNX" maxlength="10"></label><button class="btn btn-orange" type="submit">Add company</button></div>
+          <p class="form-error" id="tickerMsg" role="status"></p>
+        </form>
+      </div>
+
+      <div id="yourCos" class="your-cos"></div>
+
+      <div class="tabs" role="tablist" id="groupTabs">
+        <button role="tab" aria-selected="true" data-group="Income">Income</button>
+        <button role="tab" aria-selected="false" data-group="Balance Sheet">Balance Sheet</button>
+        <button role="tab" aria-selected="false" data-group="Supply Chain">Supply Chain</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="scoreTitle">Scorecard</h2>
+          <p class="muted small" id="scoreNote"></p>
+        </div>
+        <div class="table-wrap"><table id="scoreTable" class="score"></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Charts</h2>
+          <p class="muted small chart-key"><span class="key-swatch key-you"></span>Your company <span class="key-swatch key-peer"></span>Public peers <span class="key-line"></span>Industry median. Bars are sorted best to worst.</p>
+        </div>
+        <div id="charts" class="charts"></div>
+      </section>
+
+      <section class="cta card">
+        <div>
+          <h2>Want to know what's behind the numbers?</h2>
+          <p>ISCS helps manufacturers and mining operations cut excess inventory, steady the plan and modernize procurement. A 30-minute call is enough to see where your gaps are worth the most.</p>
+        </div>
+        <a class="btn btn-orange" id="ctaLink" href="#">Book a discovery call</a>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Data: annual reports filed with the U.S. Securities and Exchange Commission (EDGAR), refreshed each May. Foreign filers converted to USD at yearly average ECB rates. <span id="asOf"></span></p>
+    <p>For information only; not investment advice. &copy; <span id="yr"></span> Intelligent Supply Chain Solutions. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

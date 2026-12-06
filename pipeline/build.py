@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COMPANIES = ROOT / "config" / "companies.csv"
 OUT_JSON = ROOT / "data" / "benchmark.json"
 OUT_COVERAGE = ROOT / "data" / "coverage.csv"
+OUT_SITE = ROOT / "site" / "data" / "benchmark.json"
 YEARS_SHOWN = 5
 FX_URL = "https://api.frankfurter.app/{y}-01-01..{y}-12-31?from={cur}&to=USD"
 
@@ -76,6 +77,31 @@ def median_by_industry(companies: list[dict], years: list[int]) -> dict:
                 ]
                 out[ind][str(fy)][m] = statistics.median(vals) if vals else None
     return out
+
+
+def _round(v):
+    if v is None:
+        return None
+    return round(v) if abs(v) >= 1000 else round(v, 4)
+
+
+def write_site_data(payload: dict) -> None:
+    """Compact copy for the web tool: ratios only, rounded, no raw inputs."""
+    site = {k: payload[k] for k in ("generated", "source", "years", "metrics", "industries")}
+    site["companies"] = [
+        {
+            "industry": c["industry"], "company": c["company"], "ticker": c["ticker"], "utah": c["utah"],
+            "years": {fy: {"r": {m: _round(v) for m, v in y["ratios"].items()}, "f": y["flags"], "end": y["period_end"]}
+                      for fy, y in c["years"].items()},
+        }
+        for c in payload["companies"]
+    ]
+    site["medians"] = {
+        ind: {fy: {m: _round(v) for m, v in ms.items()} for fy, ms in yrs.items()}
+        for ind, yrs in payload["industry_medians"].items()
+    }
+    OUT_SITE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_SITE.write_text(json.dumps(site, separators=(",", ":")))
 
 
 def main() -> int:
@@ -152,6 +178,7 @@ def main() -> int:
     }
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, indent=1, default=lambda x: None))
+    write_site_data(payload)
     with OUT_COVERAGE.open("w", newline="") as f:
         w = csv.DictWriter(f, restval="", fieldnames=["industry", "company", "ticker", "utah", "cik", "status", "years_found", "missing_inputs_latest"])
         w.writeheader()
