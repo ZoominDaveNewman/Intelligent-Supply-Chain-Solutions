@@ -290,7 +290,9 @@ function quantile(sorted, q) {
   const i = (sorted.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 }
-function chartSvg(key, list) {
+const C = { orange: "#F28C28", peer: "#9FB3C8", navy: "#061E48", muted: "#475467", axis: "#C5D1DD" };
+const txt = (you) => `font-family="Helvetica, Arial, sans-serif" font-size="11" fill="${you ? C.navy : C.muted}"${you ? ' font-weight="bold"' : ""}`;
+export function chartSvg(key, list, opts = {}) {
   const m = METRICS[key];
   const hib = m.higherIsBetter;
   const withV = list.filter((r) => r.r[key] != null).sort((a, b) => (hib ? b.r[key] - a.r[key] : a.r[key] - b.r[key]));
@@ -306,7 +308,7 @@ function chartSvg(key, list) {
   lo = Math.min(0, lo); hi = Math.max(0, hi);
   if (hi === lo) hi = lo + 1;
 
-  const W = 560, labelW = 170, valueW = 70, padR = 4, rowH = 20, barH = 12, top = 18;
+  const W = 560, labelW = 170, valueW = 70, padR = 4, rowH = opts.rowH || 20, barH = opts.barH || 12, top = 18;
   const plotW = W - labelW - valueW - padR;
   const x = (v) => labelW + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * plotW;
   const x0 = x(0);
@@ -314,13 +316,14 @@ function chartSvg(key, list) {
   const rk = ranks(key, list);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.label)} by company, FY ${state.year}">`;
   // zero baseline
-  s += `<line x1="${x0}" x2="${x0}" y1="${top - 4}" y2="${H - 4}" stroke="#C5D1DD" stroke-width="1"/>`;
+  s += `<line x1="${x0}" x2="${x0}" y1="${top - 4}" y2="${H - 4}" stroke="${C.axis}" stroke-width="1"/>`;
   withV.forEach((r, i) => {
     const v = r.r[key], y = top + i * rowH;
     const xa = Math.min(x0, x(v)), w = Math.max(Math.abs(x(v) - x0), 2);
     const clipped = v > hi || v < lo;
-    const fill = r.you ? "var(--orange)" : "var(--peer)";
-    const name = r.name.length > 26 ? r.name.slice(0, 25) + "…" : r.name;
+    const fill = r.you ? C.orange : C.peer;
+    const maxLen = opts.rowH ? 22 : 26;
+    const name = r.name.length > maxLen ? r.name.slice(0, maxLen - 1) + (opts.rowH ? "." : "…") : r.name;
     const rad = 4;
     // bar with rounded data end only (square at baseline)
     const right = v >= 0;
@@ -330,19 +333,19 @@ function chartSvg(key, list) {
     const tipText = `${r.name}${r.ticker ? " (" + r.ticker + ")" : ""}|${fmt(v, m.unit)} · rank ${rk.rank(v)} of ${rk.of}`;
     s += `<g class="row" data-tip="${esc(tipText)}">`;
     s += `<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
-    s += `<text x="${labelW - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" class="${r.you ? "you-label" : ""}">${esc(name)}</text>`;
+    s += `<text x="${labelW - (opts.rowH ? 12 : 8)}" y="${y + rowH / 2 + 4}" text-anchor="end" ${txt(r.you)}>${esc(name)}</text>`;
     s += `<path class="bar" d="${path}" fill="${fill}"/>`;
-    if (clipped) s += `<text x="${right ? x(v) - 10 : x(v) + 4}" y="${y + rowH / 2 + 4}" fill="#fff" style="fill:#fff;font-weight:700">›</text>`;
+    if (clipped) s += `<text x="${right ? x(v) - 10 : x(v) + 4}" y="${y + rowH / 2 + 4}" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">&gt;</text>`;
     if (r.you || clipped) {
       const lx = right ? Math.max(x(v), x0) + 6 : Math.min(x(v), x0) - 6;
-      s += `<text x="${lx}" y="${y + rowH / 2 + 4}" text-anchor="${right ? "start" : "end"}" class="${r.you ? "you-label" : ""}">${esc(fmt(v, m.unit))}</text>`;
+      s += `<text x="${lx}" y="${y + rowH / 2 + 4}" text-anchor="${right ? "start" : "end"}" ${txt(r.you)}>${esc(fmt(v, m.unit))}</text>`;
     }
     s += `</g>`;
   });
   if (med != null) {
     const xm = x(med);
-    s += `<line x1="${xm}" x2="${xm}" y1="${top - 6}" y2="${H - 4}" stroke="var(--navy)" stroke-width="2" stroke-dasharray="4 3"/>`;
-    s += `<text x="${xm}" y="${top - 8}" text-anchor="middle" style="fill:var(--navy);font-weight:600">Median ${esc(fmt(med, m.unit))}</text>`;
+    s += `<line x1="${xm}" x2="${xm}" y1="${top - 6}" y2="${H - 4}" stroke="${C.navy}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s += `<text x="${xm}" y="${top - 8}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="${C.navy}">Median ${esc(fmt(med, m.unit))}</text>`;
   }
   s += `</svg>`;
   if (missing) s += `<p class="sub">${missing} ${missing === 1 ? "company doesn't" : "companies don't"} report this metric.</p>`;
@@ -369,6 +372,25 @@ function initTooltip() {
     tip.style.left = Math.min(e.clientX + pad, innerWidth - w - 8) + "px";
     tip.style.top = Math.min(e.clientY + pad, innerHeight - h - 8) + "px";
   });
+}
+
+// ---------- PDF report ----------
+async function downloadReport() {
+  const btn = $("#pdfBtn");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Building report…";
+  try {
+    const { buildReport } = await import("./report.js");
+    await buildReport({ state, rows: rows(), median: median(), lead: lead() || {}, chartSvg, fmt, naReason, ranks, CONFIG });
+    activity("downloaded the PDF report", `FY ${state.year}, ${state.industry}`);
+  } catch (e) {
+    console.error(e);
+    alertInline("#reportBar", "The report couldn't be created in this browser. Please try again.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
 }
 
 // ---------- shell ----------
@@ -400,6 +422,7 @@ async function openTool() {
     initAdd();
     initTabs();
     initTooltip();
+    $("#pdfBtn").addEventListener("click", downloadReport);
   }
   render();
 }
