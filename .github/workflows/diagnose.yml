@@ -1,0 +1,21 @@
+name: Diagnose EDGAR tags
+
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Space-separated tickers"
+        required: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'ISCS Financial Benchmarking Dnewman@iscs.ai' }}
+          TICKERS: ${{ inputs.tickers }}
+        run: python -m pipeline.diagnose $TICKERS
