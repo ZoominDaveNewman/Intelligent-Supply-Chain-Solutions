@@ -98,7 +98,7 @@ Manufacturing-General,Texas Instruments,TXN,False,97476,ok,2021 2022 2023 2024 2
 Manufacturing-General,Timken,TKR,False,98362,ok,2021 2022 2023 2024 2025,total_liabilities
 Mining & Metals,Agnico Eagle Mines,AEM,False,2809,ok,2021 2022 2023 2024 2025,dna
 Mining & Metals,Albemarle,ALB,False,915913,ok,2021 2022 2023 2024 2025,payables
-Mining & Metals,Alliance Resource Partners,ARLP,False,1086600,ok,2021 2022 2023 2024 2025,cost_of_revenue equity
+Mining & Metals,Alliance Resource Partners,ARLP,False,1086600,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Mining & Metals,Barrick,B,False,756894,ok,2021 2022 2023 2024 2025,sga operating_income dna
 Mining & Metals,CF Industries,CF,False,1324404,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Coeur Mining,CDE,False,215466,ok,2021 2022 2023 2024 2025,cost_of_revenue
@@ -126,7 +126,7 @@ Oil & Gas,NOV,NOV,False,1021860,ok,2021 2022 2023 2024 2025,
 Oil & Gas,Shell,SHEL,False,1306965,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,SLB,SLB,False,87347,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Suncor Energy,SU,False,311337,ok,2021 2022 2023 2024 2025,cost_of_revenue sga operating_income payables
-Oil & Gas,Sunoco,SUN,False,1552275,ok,2021 2022 2023 2024 2025,pretax_income equity receivables payables
+Oil & Gas,Sunoco,SUN,False,1552275,ok,2021 2022 2023 2024 2025,pretax_income receivables payables
 Oil & Gas,Weatherford,WFRD,False,1603923,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Outdoor & Recreation Products,American Outdoor Brands,AOUT,False,1808997,ok,2021 2022 2023 2024 2025,
 Outdoor & Recreation Products,BRP,DOO,False,1748797,ok,2021 2022 2023 2024 2025,sga dna
