@@ -6,7 +6,7 @@ import sys
 
 from . import edgar
 
-KEYWORDS = ("Revenue", "Sales", "Cost", "Operating", "Receivable", "Payable", "Depreciation", "Expense")
+KEYWORDS = ("Revenue", "Sales", "Cost", "Operating", "Receivable", "Payable", "Depreciation", "Expense", "Capital", "Equity")
 
 
 def main(tickers):
