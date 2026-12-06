@@ -32,13 +32,13 @@ Mining & Metals,Cleveland-Cliffs,CLF,False,764065,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Coeur Mining,CDE,False,215466,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Mining & Metals,Energy Fuels,UUUU,True,1385849,ok,2021 2022 2023 2024 2025,
 Mining & Metals,First Majestic Silver,AG,False,1308648,ok,2021 2022 2023 2024 2025,
-Mining & Metals,Freeport-McMoRan,FCX,False,831259,ok,2021 2022 2023 2024 2025,
+Mining & Metals,Freeport-McMoRan,FCX,False,831259,ok,2021 2022 2023 2024 2025,inventory
 Mining & Metals,Hecla Mining,HL,False,719413,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Intrepid Potash,IPI,False,1421461,partial,2023 2024 2025,cost_of_revenue
 Mining & Metals,Kinross Gold,KGC,False,701818,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Materion,MTRN,False,1104657,ok,2021 2022 2023 2024 2025,
 Mining & Metals,McEwen Mining,MUX,False,314203,ok,2021 2022 2023 2024 2025,receivables
-Mining & Metals,Newmont,NEM,False,1164727,ok,2021 2022 2023 2024 2025,
+Mining & Metals,Newmont,NEM,False,1164727,ok,2021 2022 2023 2024 2025,inventory
 Mining & Metals,Sibanye-Stillwater,SBSW,False,1786909,partial,2021 2022 2023 2024,sga operating_income
 Mining & Metals,Teck Resources,TECK,False,886986,ok,2021 2022 2023 2024 2025,sga
 Mining & Metals,TransAlta,TAC,False,1144800,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
@@ -76,7 +76,7 @@ Food & Beverage,Pilgrim's Pride,PPC,False,802481,ok,2021 2022 2023 2024 2025,
 Food & Beverage,J.M. Smucker,SJM,False,91419,ok,2021 2022 2023 2024 2025,
 Food & Beverage,Tyson Foods,TSN,False,100493,ok,2021 2022 2023 2024 2025,
 Food & Beverage,Unilever,UL,False,217410,ok,2021 2022 2023 2024 2025,
-Aerospace & Defense,American Airlines,AAL,False,6201,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Aerospace & Defense,American Airlines,AAL,False,6201,ok,2021 2022 2023 2024 2025,cost_of_revenue inventory
 Aerospace & Defense,Boeing,BA,False,12927,ok,2021 2022 2023 2024 2025,
 Aerospace & Defense,CAE Inc.,CAE,False,1173382,partial,2021 2022 2023 2024,
 Aerospace & Defense,General Dynamics,GD,False,40533,ok,2021 2022 2023 2024 2025,cost_of_revenue
@@ -86,18 +86,18 @@ Aerospace & Defense,L3Harris,LHX,False,202058,partial,2021 2022 2023 2024,
 Aerospace & Defense,Lockheed Martin,LMT,False,936468,ok,2021 2022 2023 2024 2025,sga
 Aerospace & Defense,Northrop Grumman,NOC,False,1133421,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Aerospace & Defense,RTX,RTX,False,101829,ok,2021 2022 2023 2024 2025,cost_of_revenue
-Aerospace & Defense,SkyWest,SKYW,True,793733,ok,2021 2022 2023 2024 2025,cost_of_revenue sga receivables
-Aerospace & Defense,Southwest Airlines,LUV,False,92380,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
+Aerospace & Defense,SkyWest,SKYW,True,793733,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory receivables
+Aerospace & Defense,Southwest Airlines,LUV,False,92380,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
 Aerospace & Defense,Textron,TXT,False,217346,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income current_assets current_liabilities receivables payables
-Transportation & Logistics,CSX,CSX,False,277948,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,FedEx,FDX,False,1048911,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,GATX,GATX,False,40211,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities payables
+Transportation & Logistics,CSX,CSX,False,277948,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,FedEx,FDX,False,1048911,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,GATX,GATX,False,40211,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities inventory payables
 Transportation & Logistics,J.B. Hunt,JBHT,False,728535,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Transportation & Logistics,UPS,UPS,False,1090727,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Union Pacific,UNP,False,100885,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Heartland Express,HTLD,False,799233,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Knight-Swift,KNX,False,1492691,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Old Dominion Freight Line,ODFL,False,878927,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
+Transportation & Logistics,Union Pacific,UNP,False,100885,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,Heartland Express,HTLD,False,799233,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,Knight-Swift,KNX,False,1492691,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
+Transportation & Logistics,Old Dominion Freight Line,ODFL,False,878927,ok,2021 2022 2023 2024 2025,cost_of_revenue sga inventory
 Transportation & Logistics,Schneider National,SNDR,False,1692063,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Transportation & Logistics,Werner Enterprises,WERN,False,793074,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Construction & Building Products,Advanced Drainage Systems,WMS,False,1604028,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
@@ -113,7 +113,7 @@ Construction & Building Products,Vulcan Materials,VMC,False,1396009,ok,2021 2022
 Oil & Gas,Baker Hughes,BKR,False,1701605,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Enbridge,ENB,False,895728,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables payables
 Oil & Gas,Energy Transfer,ET,False,1276187,ok,2021 2022 2023 2024 2025,pretax_income receivables payables
-Oil & Gas,Exxon Mobil,XOM,False,34088;2115436,ok,2021 2022 2023 2024 2025,cost_of_revenue
+Oil & Gas,Exxon Mobil,XOM,False,34088;2115436,ok,2021 2022 2023 2024 2025,cost_of_revenue inventory
 Oil & Gas,Halliburton,HAL,False,45012,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Oil & Gas,NOV,NOV,False,1021860,ok,2021 2022 2023 2024 2025,
 Oil & Gas,SLB,SLB,False,87347,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
