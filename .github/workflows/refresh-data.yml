@@ -1,0 +1,36 @@
+name: Refresh benchmark data
+
+# Runs once a year on May 31, after December (Q4) and March (Q1) year-end
+# companies have filed their annual reports. Can also be run by hand from the
+# Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "0 12 31 5 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: |
+          pip install pytest
+          python -m pytest -q tests
+      - name: Pull SEC EDGAR data and compute ratios
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python -m pipeline.build
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Refresh benchmark data from SEC EDGAR"
+          git push
