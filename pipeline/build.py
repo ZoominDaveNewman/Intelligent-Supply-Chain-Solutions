@@ -91,17 +91,28 @@ def main() -> int:
     for c in roster:
         t = c["ticker"].upper()
         rec = {"industry": c["industry"], "company": c["company"], "ticker": t, "utah": c.get("utah") == "Y"}
-        cik = tickers.get(t) or tickers.get(t.replace(".", "-"))
-        if not cik:
+        # Optional cik column: one or more CIKs separated by ";" (e.g. a company that
+        # moved to a new holding company keeps its history under the old CIK).
+        ciks = [int(x) for x in (c.get("cik") or "").split(";") if x.strip()]
+        if not ciks:
+            found_cik = tickers.get(t) or tickers.get(t.replace(".", "-"))
+            ciks = [found_cik] if found_cik else []
+        cik = ";".join(str(x) for x in ciks)
+        if not ciks:
             coverage.append({**rec, "cik": "", "status": "not on EDGAR", "years_found": ""})
             print(f"  {t}: not on EDGAR")
             continue
-        facts = edgar.fetch_company_facts(cik)
-        if not facts:
+        annuals = {}
+        for one in ciks:
+            facts_one = edgar.fetch_company_facts(one)
+            if facts_one:
+                for fy, row in edgar.extract_annuals(facts_one).items():
+                    if fy not in annuals or (annuals[fy].get("revenue") is None and row.get("revenue") is not None):
+                        annuals[fy] = row
+        if not annuals:
             coverage.append({**rec, "cik": cik, "status": "no XBRL facts", "years_found": ""})
             print(f"  {t}: no XBRL facts")
             continue
-        annuals = edgar.extract_annuals(facts)
         rec["cik"] = cik
         rec["years"] = {}
         for fy in years:

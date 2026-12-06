@@ -28,6 +28,7 @@ FLOW_TAGS = {
         ("us-gaap", "SalesRevenueGoodsNet"),
         ("ifrs-full", "Revenue"),
         ("ifrs-full", "RevenueFromContractsWithCustomers"),
+        ("ifrs-full", "RevenueFromSaleOfGoods"),
     ],
     "cost_of_revenue": [
         ("us-gaap", "CostOfRevenue"),
@@ -92,11 +93,13 @@ INSTANT_TAGS = {
     "receivables": [
         ("us-gaap", "AccountsReceivableNetCurrent"),
         ("us-gaap", "ReceivablesNetCurrent"),
+        ("us-gaap", "AccountsNotesAndLoansReceivableNetCurrent"),
         ("ifrs-full", "CurrentTradeReceivables"),
         ("ifrs-full", "TradeAndOtherCurrentReceivables"),
     ],
     "payables": [
         ("us-gaap", "AccountsPayableCurrent"),
+        ("us-gaap", "AccountsPayableTradeCurrent"),
         ("us-gaap", "AccountsPayableAndAccruedLiabilitiesCurrent"),
         ("ifrs-full", "TradeAndOtherCurrentPayablesToTradeSuppliers"),
         ("ifrs-full", "TradeAndOtherCurrentPayables"),
@@ -267,6 +270,20 @@ def extract_annuals(facts: dict) -> dict[int, dict]:
         fields["total_liabilities"] = {
             fy: (le[fy][0] - eq_all[fy][0], le[fy][1], le[fy][2]) for fy in le if fy in eq_all
         }
+
+    # Operating income fallback for filers without an operating-income line:
+    # revenue minus total costs and expenses, else revenue minus COGS, SG&A and R&D.
+    costs = _first(facts, [("us-gaap", "CostsAndExpenses"), ("us-gaap", "OperatingCostsAndExpenses")], True)
+    rnd = _first(facts, [("us-gaap", "ResearchAndDevelopmentExpense"), ("ifrs-full", "ResearchAndDevelopmentExpense")], True)
+    for fy, rv in fields["revenue"].items():
+        if fy in fields["operating_income"]:
+            continue
+        if fy in costs:
+            fields["operating_income"][fy] = (rv[0] - costs[fy][0], rv[1], rv[2])
+        elif fy in fields["cost_of_revenue"] and fy in fields["sga"]:
+            other = rnd[fy][0] if fy in rnd else 0.0
+            fields["operating_income"][fy] = (
+                rv[0] - fields["cost_of_revenue"][fy][0] - fields["sga"][fy][0] - other, rv[1], rv[2])
 
     years = set(fields["revenue"]) | set(fields["total_assets"])
     out: dict[int, dict] = {}

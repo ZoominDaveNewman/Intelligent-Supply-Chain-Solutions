@@ -68,3 +68,12 @@ def test_tag_switch_merges_years():
     }}}
     a = edgar.extract_annuals(f)
     assert a[2017]["revenue"] == 500 and a[2024]["revenue"] == 900
+
+
+def test_operating_income_fallback():
+    f = {"facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [fact(1000, "2024-12-31", "2024-01-01")]}},
+        "CostsAndExpenses": {"units": {"USD": [fact(850, "2024-12-31", "2024-01-01")]}},
+        "Assets": {"units": {"USD": [fact(1, "2024-12-31")]}},
+    }}}
+    assert edgar.extract_annuals(f)[2024]["operating_income"] == 150
