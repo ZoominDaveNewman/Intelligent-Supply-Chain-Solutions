@@ -106,7 +106,7 @@ function rows() {
     .map((c) => ({ id: c.ticker, name: c.company, ticker: c.ticker, utah: c.utah, r: c.years[y].r, f: c.years[y].f, you: false }));
   for (const a of state.added) {
     const yr = a.years[y];
-    if (yr) out.push({ id: a.id, name: a.name, ticker: a.ticker || "", r: yr.r, f: yr.f, you: true });
+    if (yr) out.push({ id: a.id, name: a.name, ticker: a.ticker || "", r: yr.r, f: yr.f, you: a.role === "you", comp: a.role !== "you" });
   }
   return out;
 }
@@ -188,8 +188,9 @@ function initAdd() {
     for (const k of ["short_term_debt", "long_term_debt", "finance_leases"]) if (raw[k] == null) raw[k] = 0;
     const { ratios, flags } = compute(raw);
     const name = (fd.name || "").trim() || "Your company";
-    const entry = { id: "own-" + Date.now(), name, kind: "own", years: { [state.year]: { r: ratios, f: flags } } };
+    const entry = { id: "own-" + Date.now(), name, kind: "own", role: "you", years: { [state.year]: { r: ratios, f: flags } } };
     state.added = state.added.filter((a) => !(a.kind === "own" && a.name === name));
+    setYou(entry);
     state.added.push(entry);
     // The figures themselves are never stored or sent. ISCS is told only that the feature was used.
     activity("used Enter your own numbers", `FY ${state.year}, ${state.industry}`);
@@ -200,7 +201,9 @@ function initAdd() {
   $("#tickerForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = $("#tickerMsg");
-    const t = String(new FormData(e.target).get("ticker") || "").trim().toUpperCase();
+    const tfd = new FormData(e.target);
+    const t = String(tfd.get("ticker") || "").trim().toUpperCase();
+    const role = tfd.get("role") === "you" ? "you" : "competitor";
     if (!/^[A-Z0-9.\-]{1,10}$/.test(t)) return (msg.textContent = "Please enter a valid ticker symbol.");
     const inList = state.data.companies.find((c) => c.ticker === t);
     if (inList) {
@@ -220,15 +223,27 @@ function initAdd() {
         return;
       }
       state.added = state.added.filter((a) => a.ticker !== t);
-      state.added.push({ id: "tkr-" + t, name: body.company || t, ticker: t, kind: "ticker", years: body.years });
+      const entry = { id: "tkr-" + t, name: body.company || t, ticker: t, kind: "ticker", role, years: body.years };
+      if (role === "you") setYou(entry);
+      state.added.push(entry);
       saveAdded();
-      activity("added ticker", t);
+      activity("added ticker", `${t} (${role === "you" ? "their own company" : "competitor"})`);
       msg.textContent = `${body.company || t} added.`;
       render();
     } catch {
       msg.textContent = "The lookup service didn't respond. Please try again in a minute.";
     }
   });
+}
+// Only one company is "yours" (orange). Any earlier one becomes a competitor (blue).
+function setYou(entry) {
+  for (const a of state.added) if (a !== entry && a.role === "you") a.role = "competitor";
+  entry.role = "you";
+}
+function syncRoleDefault() {
+  const hasYou = state.added.some((a) => a.role === "you");
+  const r = $(`#tickerForm input[name=role][value=${hasYou ? "competitor" : "you"}]`);
+  if (r) r.checked = true;
 }
 function alertInline(form, text) {
   let p = $(form).querySelector(".form-error");
@@ -240,15 +255,23 @@ function saveAdded() {
   try { localStorage.setItem(ADDED_KEY, JSON.stringify(state.added.filter((a) => a.kind === "ticker"))); } catch {}
 }
 function loadAdded() {
-  try { state.added = (JSON.parse(localStorage.getItem(ADDED_KEY)) || []).filter((a) => a.kind === "ticker"); } catch { state.added = []; }
+  try { state.added = (JSON.parse(localStorage.getItem(ADDED_KEY)) || []).filter((a) => a.kind === "ticker").map((a) => ({ ...a, role: a.role === "you" ? "you" : "competitor" })); } catch { state.added = []; }
 }
 
 function renderChips() {
   $("#yourCos").innerHTML = state.added.map((a) => {
     const yrs = Object.keys(a.years).sort();
     const note = a.kind === "own" ? `FY ${yrs.join(", ")}` : "SEC data";
-    return `<span class="chip">${esc(a.name)} <span class="muted small">${esc(note)}</span><button type="button" aria-label="Remove ${esc(a.name)}" data-remove="${esc(a.id)}">&times;</button></span>`;
+    const you = a.role === "you";
+    const tag = you ? "Your company" : "Competitor";
+    const swap = you ? "" : `<button type="button" class="chip-mine" data-mine="${esc(a.id)}" title="Show this as your company">Make mine</button>`;
+    return `<span class="chip ${you ? "chip-you" : "chip-comp"}"><span class="chip-tag">${tag}</span>${esc(a.name)} <span class="muted small">${esc(note)}</span>${swap}<button type="button" aria-label="Remove ${esc(a.name)}" data-remove="${esc(a.id)}">&times;</button></span>`;
   }).join("");
+  syncRoleDefault();
+  $$("[data-mine]").forEach((b) => b.addEventListener("click", () => {
+    const e = state.added.find((a) => a.id === b.dataset.mine);
+    if (e) { setYou(e); saveAdded(); render(); }
+  }));
   $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
     state.added = state.added.filter((a) => a.id !== b.dataset.remove);
     saveAdded();
@@ -273,7 +296,7 @@ function renderTable() {
   const med = median();
   const head = `<thead><tr><th scope="col">Company</th>${keys.map((k) => `<th scope="col" data-sort="${k}" aria-sort="${k === sortKey ? "descending" : "none"}">${esc(METRICS[k].label)}${k === sortKey ? " ▾" : ""}</th>`).join("")}</tr></thead>`;
   const medRow = `<tr class="median"><td>Industry median</td>${keys.map((k) => `<td>${fmt(med[k], METRICS[k].unit) ?? "—"}</td>`).join("")}</tr>`;
-  const body = list.map((r) => `<tr class="${r.you ? "you" : ""}"><td>${esc(r.name)}${r.ticker ? ` <span class="muted small">${esc(r.ticker)}</span>` : ""}${r.utah ? '<span class="utah">UT</span>' : ""}</td>${keys.map((k) => {
+  const body = list.map((r) => `<tr class="${r.you ? "you" : r.comp ? "comp" : ""}"><td>${esc(r.name)}${r.ticker ? ` <span class="muted small">${esc(r.ticker)}</span>` : ""}${r.utah ? '<span class="utah">UT</span>' : ""}</td>${keys.map((k) => {
     const v = r.r[k];
     if (v == null) return `<td class="na" title="${naReason(r.f, k)}">${naReason(r.f, k)}</td>`;
     return `<td>${fmt(v, METRICS[k].unit)}<span class="rank">#${rk[k].rank(v)} of ${rk[k].of}</span></td>`;
@@ -289,8 +312,9 @@ function quantile(sorted, q) {
   const i = (sorted.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 }
-const C = { orange: "#F28C28", peer: "#9FB3C8", navy: "#061E48", muted: "#475467", axis: "#C5D1DD" };
+const C = { orange: "#F28C28", comp: "#0E5A8A", peer: "#9FB3C8", navy: "#061E48", muted: "#475467", axis: "#C5D1DD" };
 const txt = (you) => `font-family="Helvetica, Arial, sans-serif" font-size="11" fill="${you ? C.navy : C.muted}"${you ? ' font-weight="bold"' : ""}`;
+const mine = (r) => r.you || r.comp;
 export function chartSvg(key, list, opts = {}) {
   const m = METRICS[key];
   const hib = m.higherIsBetter;
@@ -302,7 +326,7 @@ export function chartSvg(key, list, opts = {}) {
   // Robust axis: extreme outliers are clipped at the edge (tooltip shows the true value).
   const q1 = quantile(vals, 0.25), q3 = quantile(vals, 0.75), iqr = q3 - q1 || Math.abs(q3) || 1;
   let lo = Math.max(vals[0], q1 - 3 * iqr), hi = Math.min(vals[vals.length - 1], q3 + 3 * iqr);
-  for (const r of withV) if (r.you) { lo = Math.min(lo, r.r[key]); hi = Math.max(hi, r.r[key]); }
+  for (const r of withV) if (mine(r)) { lo = Math.min(lo, r.r[key]); hi = Math.max(hi, r.r[key]); }
   if (med != null) { lo = Math.min(lo, med); hi = Math.max(hi, med); }
   lo = Math.min(0, lo); hi = Math.max(0, hi);
   if (hi === lo) hi = lo + 1;
@@ -320,7 +344,7 @@ export function chartSvg(key, list, opts = {}) {
     const v = r.r[key], y = top + i * rowH;
     const xa = Math.min(x0, x(v)), w = Math.max(Math.abs(x(v) - x0), 2);
     const clipped = v > hi || v < lo;
-    const fill = r.you ? C.orange : C.peer;
+    const fill = r.you ? C.orange : r.comp ? C.comp : C.peer;
     const maxLen = opts.rowH ? 22 : 26;
     const name = r.name.length > maxLen ? r.name.slice(0, maxLen - 1) + (opts.rowH ? "." : "…") : r.name;
     const rad = 4;
@@ -332,12 +356,12 @@ export function chartSvg(key, list, opts = {}) {
     const tipText = `${r.name}${r.ticker ? " (" + r.ticker + ")" : ""}|${fmt(v, m.unit)} · rank ${rk.rank(v)} of ${rk.of}`;
     s += `<g class="row" data-tip="${esc(tipText)}">`;
     s += `<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
-    s += `<text x="${labelW - (opts.rowH ? 12 : 8)}" y="${y + rowH / 2 + 4}" text-anchor="end" ${txt(r.you)}>${esc(name)}</text>`;
+    s += `<text x="${labelW - (opts.rowH ? 12 : 8)}" y="${y + rowH / 2 + 4}" text-anchor="end" ${txt(mine(r))}>${esc(name)}</text>`;
     s += `<path class="bar" d="${path}" fill="${fill}"/>`;
     if (clipped) s += `<text x="${right ? x(v) - 10 : x(v) + 4}" y="${y + rowH / 2 + 4}" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">&gt;</text>`;
-    if (r.you || clipped) {
+    if (mine(r) || clipped) {
       const lx = right ? Math.max(x(v), x0) + 6 : Math.min(x(v), x0) - 6;
-      s += `<text x="${lx}" y="${y + rowH / 2 + 4}" text-anchor="${right ? "start" : "end"}" ${txt(r.you)}>${esc(fmt(v, m.unit))}</text>`;
+      s += `<text x="${lx}" y="${y + rowH / 2 + 4}" text-anchor="${right ? "start" : "end"}" ${txt(mine(r))}>${esc(fmt(v, m.unit))}</text>`;
     }
     s += `</g>`;
   });

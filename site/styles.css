@@ -55,6 +55,7 @@ label.check input{margin-top:3px}
 
 .add-panel{margin-top:24px;padding:20px 24px}
 .add-body{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+[hidden]{display:none !important}
 .privacy-note{margin:0;padding:12px 14px;background:#E3F2F9;border-left:4px solid var(--cyan);border-radius:8px;font-size:.92rem;color:var(--navy)}
 .own-top{display:flex;flex-wrap:wrap;gap:16px} .own-top label{flex:1 1 240px}
 .own-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 16px}
@@ -64,6 +65,14 @@ label.check input{margin-top:3px}
 
 .your-cos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#FFF3E6;border:1px solid #F7C38F;color:var(--navy);border-radius:999px;padding:6px 8px 6px 14px;font-weight:600;font-size:.9rem}
+.chip-comp{background:#E8F1F8;border-color:#9CC0DC}
+.chip-tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:#fff;background:var(--orange);border-radius:999px;padding:2px 7px}
+.chip-comp .chip-tag{background:#0E5A8A}
+.chip .chip-mine{font-size:.75rem;color:#0E5A8A;text-decoration:underline;font-weight:600}
+.role-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:.9rem;color:var(--navy)}
+.role-row label{display:inline-flex;flex-direction:row;gap:6px;align-items:center;font-weight:500;margin:0}
+.role-row input{width:auto;margin:0}
+.role-row span{font-weight:600}
 .chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1.1rem;line-height:1;padding:0 4px}
 
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:28px}
@@ -83,6 +92,7 @@ table.score{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-num
 .score thead th:first-child{z-index:3;min-width:200px}
 .score tbody tr{background:#fff}
 .score tbody tr.you{background:#FFF3E6;font-weight:600}
+.score tbody tr.comp{background:#E8F1F8;font-weight:600}
 .score tbody tr.median{background:#F6F8FB;color:var(--muted);font-style:italic}
 .score .rank{display:block;font-size:.75rem;color:var(--muted);font-weight:500}
 .score .na{color:#98A2B3}
@@ -90,7 +100,7 @@ table.score{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-num
 
 .chart-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .key-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}
-.key-you{background:var(--orange)} .key-peer{background:var(--peer)}
+.key-you{background:var(--orange)} .key-comp{background:#0E5A8A} .key-peer{background:var(--peer)}
 .key-line{display:inline-block;width:18px;border-top:2px dashed var(--navy);margin-left:8px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:20px}
 .chart{border:1px solid var(--line);border-radius:12px;padding:16px 16px 8px}

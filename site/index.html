@@ -110,6 +110,7 @@
         </form>
         <form id="tickerForm" class="add-body" hidden>
           <p class="muted small">For public companies that file annual reports with the SEC (10-K, 20-F or 40-F). The company is added to your comparison only.</p>
+          <div class="role-row" role="radiogroup" aria-label="Whose company is this?"><span>This company is</span><label><input type="radio" name="role" value="you" checked> My company</label><label><input type="radio" name="role" value="competitor"> A competitor</label></div>
           <div class="ticker-row"><label>Ticker symbol<input name="ticker" required placeholder="e.g. KNX" maxlength="10"></label><button class="btn btn-orange" type="submit">Add company</button></div>
           <p class="form-error" id="tickerMsg" role="status"></p>
         </form>
@@ -134,7 +135,7 @@
       <section class="panel">
         <div class="panel-head">
           <h2>Charts</h2>
-          <p class="muted small chart-key"><span class="key-swatch key-you"></span>Your company <span class="key-swatch key-peer"></span>Public peers <span class="key-line"></span>Industry median. Bars are sorted best to worst.</p>
+          <p class="muted small chart-key"><span class="key-swatch key-you"></span>Your company <span class="key-swatch key-comp"></span>Competitors you added <span class="key-swatch key-peer"></span>Public peers <span class="key-line"></span>Industry median. Bars are sorted best to worst.</p>
         </div>
         <div id="charts" class="charts"></div>
       </section>

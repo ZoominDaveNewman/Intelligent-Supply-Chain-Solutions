@@ -30,8 +30,8 @@ export async function buildReport({ state, rows, median, lead, chartSvg, fmt, na
   const jsPDF = await libs();
   const doc = new jsPDF({ unit: "pt", format: "letter" });
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 44;
-  const yours = rows.filter((r) => r.you).slice(0, 3);
-  const peers = rows.filter((r) => !r.you);
+  const yours = [...rows.filter((r) => r.you), ...rows.filter((r) => r.comp)].slice(0, 3);
+  const peers = rows.filter((r) => !r.you && !r.comp);
   const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   const logo = await imageData("assets/iscs-logo.png").catch(() => null);
   let y = M;
@@ -59,7 +59,7 @@ export async function buildReport({ state, rows, median, lead, chartSvg, fmt, na
   if (lead.name) { doc.text(clean(`Prepared for ${lead.name}${lead.position ? ", " + lead.position : ""}${lead.company ? ", " + lead.company : ""}`), M, y); y += 18; }
 
   // ---- headline ----
-  if (yours.length) {
+  if (yours.length && yours[0].you) {
     const you = yours[0];
     let better = 0, total = 0;
     for (const k of Object.keys(METRICS)) {
@@ -140,7 +140,7 @@ export async function buildReport({ state, rows, median, lead, chartSvg, fmt, na
       setText(NAVY, 16, "bold");
       doc.text(`${g} charts, FY ${state.year}`, M, y);
       setText(MUTED, 9);
-      doc.text(clean("Bars are sorted best to worst. Orange is your company; the dashed line is the industry median."), M, y + 15);
+      doc.text(clean("Bars are sorted best to worst. Orange is your company, dark blue is a competitor you added; the dashed line is the industry median."), M, y + 15);
       y += 34;
       for (const k of Object.keys(METRICS).filter((k) => METRICS[k].group === g)) {
         host.innerHTML = chartSvg(k, rows, { rowH: 14, barH: 9 });
