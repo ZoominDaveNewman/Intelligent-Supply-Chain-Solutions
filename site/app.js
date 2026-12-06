@@ -4,6 +4,7 @@ import { METRICS, compute } from "./ratios.js";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const LEAD_KEY = "iscs_fbt_lead";
+const OWNER_KEY = "iscs_fbt_owner"; // set on David's own devices by the owner link
 const SESSION_KEY = "iscs_fbt_session"; // one free session per sign-up; lasts until the tab closes
 const ADDED_KEY = "iscs_fbt_added";
 
@@ -47,8 +48,10 @@ function naReason(flags, key) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- leads ----------
+function isOwner() { try { return localStorage.getItem(OWNER_KEY) === "1"; } catch { return false; } }
 async function sendLead(payload) {
   if (!CONFIG.leadEndpoint) return true; // preview mode
+  if (isOwner()) return true; // the owner's own use never emails anyone
   try {
     const res = await fetch(CONFIG.leadEndpoint, {
       method: "POST",
@@ -476,5 +479,27 @@ $("#codeForm").addEventListener("submit", (e) => {
     $("#codeMsg").textContent = "That code didn't work. Please check it or book a discovery call.";
   }
 });
-if (lead() && inSession()) openTool();
-else if (lead()) showReturn();
+// Owner link: ?owner=<key> marks this device as the owner's. Only the key's hash is in config.
+async function checkOwnerLink() {
+  const url = new URL(location.href);
+  const key = url.searchParams.get("owner");
+  if (key == null) return;
+  url.searchParams.delete("owner");
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+  if (key === "off") { try { localStorage.removeItem(OWNER_KEY); } catch {} return; }
+  if (!CONFIG.ownerKeyHash || !crypto?.subtle) return;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+  const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (hex === CONFIG.ownerKeyHash) { try { localStorage.setItem(OWNER_KEY, "1"); } catch {} }
+}
+function showOwnerBadge() {
+  const nav = $(".header-nav .nav-label");
+  if (!nav) return;
+  nav.innerHTML = 'Owner mode <a href="?owner=off" class="owner-exit">Exit</a>';
+}
+(async () => {
+  await checkOwnerLink().catch(() => {});
+  if (isOwner()) { showOwnerBadge(); openTool(); }
+  else if (lead() && inSession()) openTool();
+  else if (lead()) showReturn();
+})();

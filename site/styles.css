@@ -73,6 +73,7 @@ label.check input{margin-top:3px}
 .role-row label{display:inline-flex;flex-direction:row;gap:6px;align-items:center;font-weight:500;margin:0}
 .role-row input{width:auto;margin:0}
 .role-row span{font-weight:600}
+.owner-exit{margin-left:8px;font-size:.8rem;color:var(--blue);text-decoration:underline}
 .chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1.1rem;line-height:1;padding:0 4px}
 
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:28px}

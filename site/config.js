@@ -17,4 +17,7 @@ export const CONFIG = {
   // Code David gives after a discovery call so a returning visitor can run the tool again.
   // Change it anytime to stop old codes working.
   rerunCode: "ISCS-CALL",
+  // Owner link: open the tool with ?owner=<key> once on a device to skip the sign-up there for good.
+  // Only a SHA-256 hash of the key is kept here (the repo is public). To change the key, put a new hash here.
+  ownerKeyHash: "acfe8c56f67e38344a66e8972adc67e8299aecd1b0e40c7d9f708c2c4969433c",
 };
