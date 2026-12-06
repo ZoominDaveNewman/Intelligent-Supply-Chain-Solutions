@@ -100,7 +100,6 @@ Mining & Metals,Agnico Eagle Mines,AEM,False,2809,ok,2021 2022 2023 2024 2025,dn
 Mining & Metals,Albemarle,ALB,False,915913,ok,2021 2022 2023 2024 2025,payables
 Mining & Metals,Alliance Resource Partners,ARLP,False,1086600,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Mining & Metals,Barrick,B,False,756894,ok,2021 2022 2023 2024 2025,sga operating_income dna
-Mining & Metals,CF Industries,CF,False,1324404,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Coeur Mining,CDE,False,215466,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Mining & Metals,Core Natural Resources,CNR,False,1710366,ok,2021 2022 2023 2024 2025,sga
 Mining & Metals,Energy Fuels,UUUU,True,1385849,ok,2021 2022 2023 2024 2025,
@@ -116,7 +115,6 @@ Mining & Metals,Peabody Energy,BTU,False,1064728,ok,2021 2022 2023 2024 2025,cos
 Mining & Metals,Sibanye-Stillwater,SBSW,False,1786909,partial,2021 2022 2023 2024,sga operating_income
 Mining & Metals,Southern Copper,SCCO,False,1001838,ok,2021 2022 2023 2024 2025,
 Mining & Metals,Teck Resources,TECK,False,886986,ok,2021 2022 2023 2024 2025,sga
-Mining & Metals,TransAlta,TAC,False,1144800,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Oil & Gas,Baker Hughes,BKR,False,1701605,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Enbridge,ENB,False,895728,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables payables
 Oil & Gas,Energy Transfer,ET,False,1276187,ok,2021 2022 2023 2024 2025,pretax_income receivables payables
