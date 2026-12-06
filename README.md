@@ -28,10 +28,10 @@ Working Capital Turnover. Companies with negative equity or negative working cap
 flagged instead of ranked on the affected ratios. For ROIC the effective tax rate is held
 between 0% and 50% so one-off tax items don't distort it.
 
-## One-time setup
+## SEC contact
 
-In the repository's **Settings → Secrets and variables → Actions → Variables**, add
-`SEC_USER_AGENT` with a name and contact email, e.g. `ISCS Benchmarking you@yourdomain.com`.
+Optional: in the repository's **Settings → Secrets and variables → Actions → Variables**, add
+`SEC_USER_AGENT` to override the default contact (`ISCS Financial Benchmarking Dnewman@iscs.ai`).
 The SEC asks every automated client to identify itself this way.
 
 ## Run locally

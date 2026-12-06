@@ -25,7 +25,7 @@ jobs:
           python -m pytest -q tests
       - name: Pull SEC EDGAR data and compute ratios
         env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'ISCS Financial Benchmarking Dnewman@iscs.ai' }}
         run: python -m pipeline.build
       - name: Commit updated data
         run: |
