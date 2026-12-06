@@ -191,8 +191,7 @@ function initAdd() {
     const entry = { id: "own-" + Date.now(), name, kind: "own", years: { [state.year]: { r: ratios, f: flags } } };
     state.added = state.added.filter((a) => !(a.kind === "own" && a.name === name));
     state.added.push(entry);
-    saveAdded();
-    activity("entered own numbers", `${name}, FY ${state.year}`);
+    // Own numbers are never stored or sent: they live only in this page until it closes.
     $("#addPanel").hidden = true;
     render();
   });
@@ -235,8 +234,13 @@ function alertInline(form, text) {
   if (!p) { p = document.createElement("p"); p.className = "form-error"; $(form).append(p); }
   p.textContent = text;
 }
-function saveAdded() { localStorage.setItem(ADDED_KEY, JSON.stringify(state.added)); }
-function loadAdded() { try { state.added = JSON.parse(localStorage.getItem(ADDED_KEY)) || []; } catch { state.added = []; } }
+// Only public companies added by ticker are remembered between visits. Own numbers never are.
+function saveAdded() {
+  try { localStorage.setItem(ADDED_KEY, JSON.stringify(state.added.filter((a) => a.kind === "ticker"))); } catch {}
+}
+function loadAdded() {
+  try { state.added = (JSON.parse(localStorage.getItem(ADDED_KEY)) || []).filter((a) => a.kind === "ticker"); } catch { state.added = []; }
+}
 
 function renderChips() {
   $("#yourCos").innerHTML = state.added.map((a) => {
