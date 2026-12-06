@@ -120,9 +120,12 @@ def main() -> int:
                 "inputs": usd,
             }
         found = sorted(rec["years"])
+        latest = rec["years"].get(found[-1]) if found else None
+        missing = [k for k, v in (latest or {}).get("inputs", {}).items() if v is None]
         status = "ok" if len(found) == len(years) else ("partial" if found else "no data in window")
         coverage.append({**{k: rec[k] for k in ("industry", "company", "ticker", "utah")}, "cik": cik,
-                         "status": status, "years_found": " ".join(found)})
+                         "status": status, "years_found": " ".join(found),
+                         "missing_inputs_latest": " ".join(missing)})
         print(f"  {t}: {status} {found}")
         if found:
             companies.append(rec)
@@ -139,7 +142,7 @@ def main() -> int:
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, indent=1, default=lambda x: None))
     with OUT_COVERAGE.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["industry", "company", "ticker", "utah", "cik", "status", "years_found"])
+        w = csv.DictWriter(f, restval="", fieldnames=["industry", "company", "ticker", "utah", "cik", "status", "years_found", "missing_inputs_latest"])
         w.writeheader()
         w.writerows(coverage)
     ok = sum(1 for c in coverage if c["status"] == "ok")

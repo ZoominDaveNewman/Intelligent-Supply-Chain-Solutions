@@ -214,11 +214,16 @@ def _series(facts: dict, taxonomy: str, tag: str, flow: bool) -> dict[int, tuple
 
 
 def _first(facts, tags, flow):
+    """Merge tags year by year: for each fiscal year use the first tag that has it.
+
+    Companies switch tags over time (e.g. Revenues -> RevenueFromContractWith...
+    after 2018), so a tag that only covers old years must not hide a newer one.
+    """
+    out: dict = {}
     for tax, tag in tags:
-        s = _series(facts, tax, tag, flow)
-        if s:
-            return s
-    return {}
+        for fy, v in _series(facts, tax, tag, flow).items():
+            out.setdefault(fy, v)
+    return out
 
 
 def _summed(facts, groups, flow):

@@ -56,3 +56,15 @@ def test_fiscal_year_and_window():
     assert window(date(2026, 12, 5)) == [2021, 2022, 2023, 2024, 2025]
     assert window(date(2027, 5, 31)) == [2022, 2023, 2024, 2025, 2026]
     assert window(date(2027, 4, 30)) == [2021, 2022, 2023, 2024, 2025]
+
+
+def test_tag_switch_merges_years():
+    old = [fact(500, "2017-12-31", "2017-01-01", filed="2018-02-01")]
+    new = [fact(900, "2024-12-31", "2024-01-01")]
+    f = {"facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": old}},
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": new}},
+        "Assets": {"units": {"USD": [fact(1, "2024-12-31")]}},
+    }}}
+    a = edgar.extract_annuals(f)
+    assert a[2017]["revenue"] == 500 and a[2024]["revenue"] == 900
