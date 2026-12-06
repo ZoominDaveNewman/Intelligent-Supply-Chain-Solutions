@@ -48,10 +48,8 @@ Healthcare,Becton Dickinson,BDX,False,10795,ok,2021 2022 2023 2024 2025,
 Healthcare,Boston Scientific,BSX,False,885725,ok,2021 2022 2023 2024 2025,
 Healthcare,Medtronic,MDT,False,1613103,ok,2021 2022 2023 2024 2025,
 Healthcare,GE HealthCare,GEHC,False,1932393,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables
-Healthcare,Hologic,HOLX,False,,not on EDGAR,,
 Healthcare,GSK,GSK,False,1131399,ok,2021 2022 2023 2024 2025,
 Healthcare,Illumina,ILMN,False,1110803,ok,2021 2022 2023 2024 2025,
-Healthcare,Integer Holdings,ITGR,False,,not on EDGAR,,
 Healthcare,Thermo Fisher,TMO,False,97745,ok,2021 2022 2023 2024 2025,cost_of_revenue
 Healthcare,Johnson & Johnson,JNJ,False,200406,ok,2021 2022 2023 2024 2025,
 Healthcare,McKesson,MCK,False,927653,ok,2021 2022 2023 2024 2025,
@@ -92,7 +90,6 @@ Aerospace & Defense,SkyWest,SKYW,True,793733,ok,2021 2022 2023 2024 2025,cost_of
 Aerospace & Defense,Southwest Airlines,LUV,False,92380,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Aerospace & Defense,Textron,TXT,False,217346,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income current_assets current_liabilities receivables payables
 Transportation & Logistics,CSX,CSX,False,277948,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
-Transportation & Logistics,Canadian National Railway,CNI,False,16868,no XBRL facts,,
 Transportation & Logistics,FedEx,FDX,False,1048911,ok,2021 2022 2023 2024 2025,cost_of_revenue sga
 Transportation & Logistics,GATX,GATX,False,40211,ok,2021 2022 2023 2024 2025,cost_of_revenue current_assets current_liabilities payables
 Transportation & Logistics,J.B. Hunt,JBHT,False,728535,ok,2021 2022 2023 2024 2025,cost_of_revenue
@@ -112,7 +109,6 @@ Construction & Building Products,Lennox,LII,False,1069202,ok,2021 2022 2023 2024
 Construction & Building Products,Martin Marietta,MLM,False,916076,ok,2021 2022 2023 2024 2025,
 Construction & Building Products,Nucor,NUE,False,73309,ok,2021 2022 2023 2024 2025,
 Construction & Building Products,SPX Technologies,SPXC,False,88205,ok,2021 2022 2023 2024 2025,
-Construction & Building Products,Summit Materials,SUM,False,,not on EDGAR,,
 Construction & Building Products,Vulcan Materials,VMC,False,1396009,ok,2021 2022 2023 2024 2025,payables
 Oil & Gas,Baker Hughes,BKR,False,1701605,ok,2021 2022 2023 2024 2025,cost_of_revenue operating_income
 Oil & Gas,Enbridge,ENB,False,895728,ok,2021 2022 2023 2024 2025,cost_of_revenue receivables payables
