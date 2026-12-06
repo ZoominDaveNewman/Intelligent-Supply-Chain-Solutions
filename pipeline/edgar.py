@@ -86,6 +86,8 @@ INSTANT_TAGS = {
     "equity": [
         ("us-gaap", "StockholdersEquity"),
         ("us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"),
+        ("us-gaap", "PartnersCapital"),
+        ("us-gaap", "PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest"),
         ("ifrs-full", "EquityAttributableToOwnersOfParent"),
         ("ifrs-full", "Equity"),
     ],
