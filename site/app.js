@@ -103,7 +103,7 @@ function rows() {
   const y = String(state.year);
   const out = industryCompanies()
     .filter((c) => state.peers.has(c.ticker) && c.years[y])
-    .map((c) => ({ id: c.ticker, name: c.company, ticker: c.ticker, utah: c.utah, r: c.years[y].r, f: c.years[y].f, you: false }));
+    .map((c) => ({ id: c.ticker, name: c.company, ticker: c.ticker, r: c.years[y].r, f: c.years[y].f, you: false }));
   for (const a of state.added) {
     const yr = a.years[y];
     if (yr) out.push({ id: a.id, name: a.name, ticker: a.ticker || "", r: yr.r, f: yr.f, you: a.role === "you", comp: a.role !== "you" });
@@ -155,7 +155,7 @@ function resetPeers() {
 function renderPeerList() {
   $("#peerList").innerHTML = industryCompanies()
     .sort((a, b) => a.company.localeCompare(b.company))
-    .map((c) => `<label><input type="checkbox" value="${esc(c.ticker)}" ${state.peers.has(c.ticker) ? "checked" : ""}>${esc(c.company)} <span class="muted small">${esc(c.ticker)}</span>${c.utah ? '<span class="utah">UT</span>' : ""}</label>`)
+    .map((c) => `<label><input type="checkbox" value="${esc(c.ticker)}" ${state.peers.has(c.ticker) ? "checked" : ""}>${esc(c.company)} <span class="muted small">${esc(c.ticker)}</span></label>`)
     .join("");
 }
 
@@ -296,7 +296,7 @@ function renderTable() {
   const med = median();
   const head = `<thead><tr><th scope="col">Company</th>${keys.map((k) => `<th scope="col" data-sort="${k}" aria-sort="${k === sortKey ? "descending" : "none"}">${esc(METRICS[k].label)}${k === sortKey ? " ▾" : ""}</th>`).join("")}</tr></thead>`;
   const medRow = `<tr class="median"><td>Industry median</td>${keys.map((k) => `<td>${fmt(med[k], METRICS[k].unit) ?? "—"}</td>`).join("")}</tr>`;
-  const body = list.map((r) => `<tr class="${r.you ? "you" : r.comp ? "comp" : ""}"><td>${esc(r.name)}${r.ticker ? ` <span class="muted small">${esc(r.ticker)}</span>` : ""}${r.utah ? '<span class="utah">UT</span>' : ""}</td>${keys.map((k) => {
+  const body = list.map((r) => `<tr class="${r.you ? "you" : r.comp ? "comp" : ""}"><td>${esc(r.name)}${r.ticker ? ` <span class="muted small">${esc(r.ticker)}</span>` : ""}</td>${keys.map((k) => {
     const v = r.r[k];
     if (v == null) return `<td class="na" title="${naReason(r.f, k)}">${naReason(r.f, k)}</td>`;
     return `<td>${fmt(v, METRICS[k].unit)}<span class="rank">#${rk[k].rank(v)} of ${rk[k].of}</span></td>`;

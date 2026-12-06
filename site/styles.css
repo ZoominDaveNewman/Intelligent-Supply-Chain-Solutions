@@ -96,7 +96,6 @@ table.score{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-num
 .score tbody tr.median{background:#F6F8FB;color:var(--muted);font-style:italic}
 .score .rank{display:block;font-size:.75rem;color:var(--muted);font-weight:500}
 .score .na{color:#98A2B3}
-.utah{font-size:.68rem;font-weight:700;color:var(--blue);background:#E3F2F9;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 
 .chart-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .key-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}
