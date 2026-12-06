@@ -8,7 +8,7 @@ industry, using data from annual reports filed with the SEC.
 
 - **Source:** SEC EDGAR XBRL company facts (free, no key). Annual reports only: 10-K for US
   companies, 40-F and 20-F for Canadian and other foreign companies on EDGAR.
-- **Companies:** [`config/companies.csv`](config/companies.csv) — 148 companies in 11 industries.
+- **Companies:** [`config/companies.csv`](config/companies.csv) — 146 companies in 11 industries.
   Edit this file to add, remove or re-class a company.
 - **Years shown:** the five most recent fiscal years. Fiscal years ending January to March
   count toward the prior year (a March 2026 year-end is fiscal 2025).
