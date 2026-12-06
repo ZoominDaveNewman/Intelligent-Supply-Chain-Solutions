@@ -155,10 +155,15 @@ export async function buildReport({ state, rows, median, lead, chartSvg, fmt, na
         }
         const [, , vw, vh] = svg.getAttribute("viewBox").split(" ").map(Number);
         const w = (W - 2 * M) * 0.85, h = (vh / vw) * w;
-        ensure(h + 30);
+        setText(MUTED, 8.5);
+        const whyLines = doc.splitTextToSize(clean(`Why it matters: ${m.why}`), W - 2 * M);
+        ensure(h + 34 + whyLines.length * 11);
         setText(NAVY, 11, "bold");
         doc.text(clean(`${m.label}  (${m.higherIsBetter ? "higher" : "lower"} is better)`), M, y);
-        y += 8;
+        y += 13;
+        setText(MUTED, 8.5);
+        doc.text(whyLines, M, y);
+        y += whyLines.length * 11 - 3;
         await doc.svg(svg, { x: M, y, width: w, height: h });
         y += h + 22;
       }

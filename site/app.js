@@ -356,7 +356,7 @@ function renderCharts() {
   $("#charts").innerHTML = keys.map((k) => {
     const m = METRICS[k];
     const better = m.higherIsBetter ? "Higher is better" : "Lower is better";
-    return `<figure class="chart"><h3>${esc(m.label)}</h3><p class="sub">FY ${state.year} · ${better}</p>${chartSvg(k, list)}</figure>`;
+    return `<figure class="chart"><h3>${esc(m.label)}</h3><p class="sub">FY ${state.year} · ${better}</p><p class="why"><strong>Why it matters:</strong> ${esc(m.why)}</p>${chartSvg(k, list)}</figure>`;
   }).join("");
 }
 function initTooltip() {

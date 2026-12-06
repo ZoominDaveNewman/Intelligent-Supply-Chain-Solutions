@@ -96,6 +96,7 @@ table.score{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-num
 .chart{border:1px solid var(--line);border-radius:12px;padding:16px 16px 8px}
 .chart h3{font-size:1rem;margin-bottom:2px}
 .chart .sub{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+.chart .why{font-size:.85rem;color:var(--ink,#1d2939);margin:0 0 10px;line-height:1.45}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart svg text{font-family:'Inter',sans-serif;font-size:11px;fill:var(--muted)}
 .chart svg text.you-label{fill:var(--navy);font-weight:700}
