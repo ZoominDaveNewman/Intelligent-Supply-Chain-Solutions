@@ -118,3 +118,4 @@ table.score{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-num
 }
 .code-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:8px}
 .btn-navy-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)} .btn-navy-outline:hover{color:#fff;border-color:#fff}
+.optional{color:#98A2B3;font-weight:500;white-space:nowrap}

@@ -79,12 +79,11 @@ function initGate() {
     const missing = ["name", "email", "phone", "company", "position"].filter((k) => !String(fd[k] || "").trim());
     if (missing.length) return ($("#leadError").textContent = "Please fill in every field.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.email)) return ($("#leadError").textContent = "Please enter a valid email address.");
-    if (!fd.consent) return ($("#leadError").textContent = "Please tick the box so we can follow up on your results.");
     $("#leadError").textContent = "";
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true;
     btn.textContent = "Opening…";
-    const rec = { name: fd.name.trim(), email: fd.email.trim(), phone: fd.phone.trim(), company: fd.company.trim(), position: fd.position.trim() };
+    const rec = { name: fd.name.trim(), email: fd.email.trim(), phone: fd.phone.trim(), company: fd.company.trim(), position: fd.position.trim(), contact_ok: fd.consent ? "Yes" : "No" };
     const ok = await sendLead({ subject: `New benchmarking tool sign-up: ${rec.company}`, type: "signup", ...rec, signed_up: new Date().toISOString() });
     if (!ok) {
       btn.disabled = false;
