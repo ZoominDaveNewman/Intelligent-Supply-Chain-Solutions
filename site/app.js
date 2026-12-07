@@ -480,6 +480,18 @@ $("#codeForm").addEventListener("submit", (e) => {
   }
 });
 // Owner link: ?owner=<key> marks this device as the owner's. Only the key's hash is in config.
+// Reset link: ?reset=1 clears everything this tool saved in this browser (sign-up, session,
+// added companies, owner mode) so it starts again from the sign-up form.
+function checkResetLink() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has("reset")) return;
+  try {
+    for (const k of [LEAD_KEY, ADDED_KEY, OWNER_KEY]) localStorage.removeItem(k);
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {}
+  url.searchParams.delete("reset");
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+}
 async function checkOwnerLink() {
   const url = new URL(location.href);
   const key = url.searchParams.get("owner");
@@ -498,6 +510,7 @@ function showOwnerBadge() {
   nav.innerHTML = 'Owner mode <a href="?owner=off" class="owner-exit">Exit</a>';
 }
 (async () => {
+  checkResetLink();
   await checkOwnerLink().catch(() => {});
   if (isOwner()) { showOwnerBadge(); openTool(); }
   else if (lead() && inSession()) openTool();
